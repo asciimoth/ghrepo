@@ -51,9 +51,10 @@ demo-progress:
 vhs:
     vhs demo.tape
 
-# Build the installable Nix package and check its dependency hash.
+# Build the installable Nix package and run its help command.
 test-flake:
-    nix build .#ghrepo --no-link
+    @package_path="$(nix build .#ghrepo --no-link --print-out-paths)"; \
+      env -u GHREPO_DEMO_FIXTURES "$package_path/bin/ghrepo" --help
 
 # Check generated repositories with APT, DNF, and RPM in Docker.
 test-e2e:

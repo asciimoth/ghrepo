@@ -76,6 +76,7 @@
         pname = "ghrepo";
         version = "unstable";
         src = ./.;
+        subPackages = [ "." ];
         vendorHash = "sha256-7ecsvD0UMbQaXVmHir5glWQ7IuAMP+fuPCd5yTaRSnE=";
         nativeBuildInputs = [ pkgs.makeWrapper ];
         # GPG agent sockets inside test repositories break dry-run copy tests
